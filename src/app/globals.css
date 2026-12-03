@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  --flame-red: #d92027;
+  --flame-red-dark: #a8141a;
+  --flame-charcoal: #1b1b1b;
+  --flame-slate: #2b2b2b;
+  --flame-gold: #f5a623;
+  --flame-yellow: #fde100;
+  --flame-white: #ffffff;
+  --font-display: "Oswald";
+  --font-serif: "Playfair Display";
+  --font-sans: "Plus Jakarta Sans";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--flame-charcoal);
+  color: var(--flame-white);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), Impact, sans-serif;
+}
+
+.font-serif-brand {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes flameGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(245, 166, 35, 0.55));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(255, 209, 0, 0.85));
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(6px) scaleX(1);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-16px) scaleX(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) scale(0.75);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-120px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-flame-glow {
+  animation: flameGlow 2.8s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-steam-1 {
+  animation: steamRise 2.6s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamRise 2.6s ease-in-out 0.8s infinite;
+}
+
+.animate-steam-3 {
+  animation: steamRise 2.6s ease-in-out 1.5s infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-bubble {
+  animation: bubbleRise var(--bubble-dur, 4.5s) ease-in infinite;
+  will-change: transform, opacity;
+}
+
+/* Glossy card light-sweep shimmer on hover */
+.card-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 85%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.card-shimmer:hover::after {
+  transform: translateX(260%) skewX(-18deg);
+  transition: transform 0.75s ease-out;
+}
+
+/* Subtle diagonal culinary stripe accent */
+.pattern-diagonal-gold {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 166, 35, 0.14) 0px,
+    rgba(245, 166, 35, 0.14) 4px,
+    transparent 4px,
+    transparent 12px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-flame-glow,
+  .animate-marquee,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-spin-slow,
+  .animate-bubble {
+    animation: none;
+  }
+  .card-shimmer::after {
+    display: none;
+  }
+}
+
+/* Hide scrollbar for clean horizontal category rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

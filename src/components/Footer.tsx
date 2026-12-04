@@ -82,15 +82,52 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Balanced Agency Credit Strip */}
+          <div className="pt-5 pb-5 border-b border-white/10">
+            <a
+              href="https://www.falconswift.online"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-[#f5a623]/50 px-4 py-3 sm:px-5 sm:py-3.5 transition-all text-center sm:text-left"
+            >
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5">
+                <span className="text-xs sm:text-sm font-medium text-neutral-300">
+                  Designed &amp; Managed by
+                </span>
+                <span className="font-display text-base sm:text-lg font-bold uppercase tracking-wider text-[#fde100] group-hover:text-white transition-colors">
+                  Falcon Swift Pvt. Ltd.
+                </span>
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-300 group-hover:text-[#fde100] transition-colors whitespace-nowrap shrink-0">
+                <span>www.falconswift.online</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 17L17 7M17 7H9M17 7V15"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+          </div>
+
           {/* Bottom Bar + PDF Half-Pizza Line-Art Wheel */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+          <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-400 text-center sm:text-left">
             <p>
               &copy; {new Date().getFullYear()} FLAME 9 — Main Peoples Colony
               Road, Vehari. All menu prices in PKR.
             </p>
             <a
               href="#top"
-              className="text-neutral-300 hover:text-[#fde100] font-semibold transition-colors"
+              className="shrink-0 text-neutral-300 hover:text-[#fde100] font-semibold transition-colors"
             >
               Back to Top &uarr;
             </a>
@@ -98,7 +135,7 @@ export function Footer() {
         </div>
 
         {/* Decorative bottom half-pizza line art matching PDF Page 1 cover (static, non-rotating) */}
-        <div className="flex justify-center pointer-events-none select-none -mt-6 opacity-75">
+        <div className="flex justify-center pointer-events-none select-none mt-2 opacity-75">
           <FooterPizzaWheelArt className="w-64 sm:w-80 h-auto" />
         </div>
       </footer>

@@ -108,7 +108,7 @@ export function WrapsWingsSection({ searchQuery }: WrapsWingsSectionProps) {
                   <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fde100]">
                     Stuffed Wraps &amp; Oven Pockets
                   </p>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide leading-none">
                       Wraps &amp; Calzone
                     </h2>
@@ -118,7 +118,7 @@ export function WrapsWingsSection({ searchQuery }: WrapsWingsSectionProps) {
                 </div>
               </motion.div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filteredWraps.map((item, idx) => (
                   <motion.article
                     key={item.id}
@@ -127,7 +127,12 @@ export function WrapsWingsSection({ searchQuery }: WrapsWingsSectionProps) {
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.35, delay: idx * 0.05 }}
                     whileHover={{ y: -4, scale: 1.015 }}
-                    className="card-shimmer group rounded-2xl bg-[#242424] border-2 border-white/10 hover:border-[#d92027] p-5 flex items-center justify-between gap-3 shadow-lg transition-all"
+                    className={`card-shimmer group rounded-2xl bg-[#242424] border-2 border-white/10 hover:border-[#d92027] p-5 flex items-center justify-between gap-3 shadow-lg transition-all ${
+                      filteredWraps.length % 2 === 1 &&
+                      idx === filteredWraps.length - 1
+                        ? "sm:col-span-2 xl:col-span-1"
+                        : ""
+                    }`}
                   >
                     <div>
                       <span className="inline-block px-2 py-0.5 rounded bg-white/10 text-[10px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">

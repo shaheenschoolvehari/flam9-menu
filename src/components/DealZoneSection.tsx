@@ -113,7 +113,7 @@ export function DealZoneSection({ searchQuery }: DealZoneSectionProps) {
                 {/* Card Header: Deal Title + Dark Price Pill */}
                 <div className="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-neutral-200">
                   <div>
-                    <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-[#1b1b1b] group-hover:text-[#c81b22] transition-colors leading-tight">
+                    <h3 className="font-display text-base sm:text-xl font-bold uppercase tracking-wide text-[#1b1b1b] group-hover:text-[#c81b22] transition-colors leading-tight">
                       {deal.title}
                     </h3>
                     {deal.badge && (
@@ -124,7 +124,7 @@ export function DealZoneSection({ searchQuery }: DealZoneSectionProps) {
                   </div>
 
                   {/* Signature Dark Price Badge matching PDF */}
-                  <span className="shrink-0 px-3 py-1 rounded-lg bg-[#232323] group-hover:bg-[#d92027] text-white font-display text-lg font-bold tracking-wide transition-colors shadow-sm">
+                  <span className="shrink-0 px-2.5 sm:px-3 py-1 rounded-lg bg-[#232323] group-hover:bg-[#d92027] text-white font-display text-base sm:text-lg font-bold tracking-wide transition-colors shadow-sm whitespace-nowrap">
                     {deal.price}
                   </span>
                 </div>

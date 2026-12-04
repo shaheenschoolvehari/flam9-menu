@@ -97,7 +97,7 @@ export function FriesDrumsticksSection({ searchQuery }: SectionSearchProps) {
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#d92027] mb-1">
                 Crispy Sides &amp; Starters
               </p>
-              <div className="inline-flex items-center justify-center gap-2.5">
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
                 <ChiliSparkAccent className="w-6 h-6 sm:w-7 sm:h-7 shrink-0" />
                 <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide text-[#1b1b1b]">
                   Fries &amp; Chicken
@@ -273,17 +273,17 @@ export function FriesDrumsticksSection({ searchQuery }: SectionSearchProps) {
                   </div>
                 </div>
 
-                <div className="md:col-span-7 grid grid-cols-3 gap-2 sm:gap-3">
+                <div className="md:col-span-7 grid grid-cols-3 gap-1.5 sm:gap-3">
                   {DRUMSTICK_TIERS.map((tier) => (
                     <motion.div
                       key={tier.qty}
                       whileHover={{ y: -4, scale: 1.02 }}
-                      className="rounded-2xl bg-[#fafafa] border-2 border-neutral-200 hover:border-[#d92027] p-2.5 sm:p-4 text-center transition-colors shadow-sm"
+                      className="rounded-2xl bg-[#fafafa] border-2 border-neutral-200 hover:border-[#d92027] p-2 sm:p-4 text-center transition-colors shadow-sm"
                     >
-                      <span className="inline-block px-2 sm:px-2.5 py-0.5 rounded-md bg-[#d92027] text-white font-display text-[11px] sm:text-sm font-bold tracking-wider uppercase mb-1.5 sm:mb-2">
+                      <span className="inline-block px-1.5 sm:px-2.5 py-0.5 rounded-md bg-[#d92027] text-white font-display text-[11px] sm:text-sm font-bold tracking-wider uppercase mb-1.5 sm:mb-2 whitespace-nowrap">
                         {tier.qty}
                       </span>
-                      <p className="font-display text-lg sm:text-2xl font-bold text-[#1b1b1b]">
+                      <p className="font-display text-base sm:text-2xl font-bold text-[#1b1b1b] whitespace-nowrap">
                         {tier.price}
                       </p>
                     </motion.div>

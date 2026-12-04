@@ -101,7 +101,7 @@ export function BeveragesExtrasSection({
                     <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fde100]">
                       Chilled Drinks &amp; Water
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide leading-none">
                         Cold Beverage
                       </h2>
@@ -117,8 +117,10 @@ export function BeveragesExtrasSection({
                       key={drink.id}
                       whileHover={{ y: -4 }}
                       className={`rounded-2xl bg-white text-[#1b1b1b] p-3.5 sm:p-4 text-center shadow-md border-2 border-transparent hover:border-[#fde100] transition-all flex flex-col justify-between ${
-                        filteredBeverages.length % 2 === 1 &&
-                        dIdx === filteredBeverages.length - 1
+                        filteredBeverages.length === 5 && dIdx === 4
+                          ? "col-span-2 md:col-span-1"
+                          : filteredBeverages.length % 2 === 1 &&
+                            dIdx === filteredBeverages.length - 1
                           ? "col-span-2 sm:col-span-1"
                           : ""
                       }`}
@@ -126,7 +128,7 @@ export function BeveragesExtrasSection({
                       <span className="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-[#1b1b1b]">
                         {drink.name}
                       </span>
-                      <span className="mt-2 inline-block px-2.5 py-1 rounded-lg bg-[#232323] text-white font-display text-sm sm:text-base font-bold">
+                      <span className="mt-2 inline-block px-2 py-1 rounded-lg bg-[#232323] text-white font-display text-xs sm:text-sm xl:text-base font-bold whitespace-nowrap">
                         {drink.price}
                       </span>
                     </motion.div>
@@ -154,7 +156,7 @@ export function BeveragesExtrasSection({
                     <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fde100]">
                       Add More Flavour
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-2xl sm:text-4xl font-bold uppercase tracking-wide leading-none">
                         Extra Topping
                       </h2>

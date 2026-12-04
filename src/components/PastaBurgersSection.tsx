@@ -186,7 +186,7 @@ export function PastaBurgersSection({ searchQuery }: PastaBurgersSectionProps) {
                   <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fde100]">
                     Crispy, Grilled &amp; Signature
                   </p>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide text-white leading-none">
                       Burger
                     </h2>
@@ -205,7 +205,7 @@ export function PastaBurgersSection({ searchQuery }: PastaBurgersSectionProps) {
             </motion.div>
 
             {/* 4-Column Dark Adaptive Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {filteredBurgers.map((burger, idx) => (
                 <motion.article
                   key={burger.id}
@@ -290,7 +290,7 @@ export function PastaBurgersSection({ searchQuery }: PastaBurgersSectionProps) {
             </motion.div>
 
             {/* 3-Column Balanced Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {filteredSandwiches.map((sandwich, idx) => (
                 <motion.article
                   key={sandwich.id}
@@ -299,7 +299,12 @@ export function PastaBurgersSection({ searchQuery }: PastaBurgersSectionProps) {
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: idx * 0.06 }}
                   whileHover={{ y: -4 }}
-                  className="group rounded-2xl bg-[#242424] border-2 border-white/10 hover:border-[#d92027] p-5 flex items-center justify-between gap-3 shadow-lg transition-all"
+                  className={`group rounded-2xl bg-[#242424] border-2 border-white/10 hover:border-[#d92027] p-5 flex items-center justify-between gap-3 shadow-lg transition-all ${
+                    filteredSandwiches.length % 2 === 1 &&
+                    idx === filteredSandwiches.length - 1
+                      ? "sm:col-span-2 lg:col-span-1"
+                      : ""
+                  }`}
                 >
                   <div>
                     <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-white group-hover:text-[#fde100] transition-colors">

@@ -189,7 +189,7 @@ export function PizzaHouseSection({ searchQuery }: PizzaHouseSectionProps) {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                       <OreganoLeafAccent className="w-6 h-6 sm:w-7 sm:h-7 shrink-0" />
                       <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-wide leading-none">
                         {tier.title}
@@ -224,7 +224,7 @@ export function PizzaHouseSection({ searchQuery }: PizzaHouseSectionProps) {
                                     [tier.id]: sz.code,
                                   }))
                                 }
-                                className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-full border-2 font-display tracking-wide transition-colors cursor-pointer ${
+                                className={`relative inline-flex items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3.5 py-2 rounded-full border-2 font-display tracking-wide transition-colors cursor-pointer ${
                                   spanFullLast ? "col-span-2 sm:col-span-1" : ""
                                 } ${
                                   isSelected
@@ -247,7 +247,7 @@ export function PizzaHouseSection({ searchQuery }: PizzaHouseSectionProps) {
                                   />
                                 )}
                                 <span
-                                  className={`relative z-10 px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold ${
+                                  className={`relative z-10 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold shrink-0 ${
                                     isSelected
                                       ? "bg-[#fde100] text-[#1b1b1b]"
                                       : "bg-black/15 text-inherit"
@@ -255,10 +255,10 @@ export function PizzaHouseSection({ searchQuery }: PizzaHouseSectionProps) {
                                 >
                                   {sz.inch}
                                 </span>
-                                <span className="relative z-10 text-xs sm:text-base font-bold uppercase">
+                                <span className="relative z-10 text-[11px] sm:text-sm xl:text-base font-bold uppercase whitespace-nowrap">
                                   {sz.label}
                                 </span>
-                                <span className="relative z-10 text-xs sm:text-base font-extrabold">
+                                <span className="relative z-10 text-[11px] sm:text-sm xl:text-base font-extrabold whitespace-nowrap">
                                   {sz.price}
                                 </span>
                               </button>
@@ -290,10 +290,10 @@ export function PizzaHouseSection({ searchQuery }: PizzaHouseSectionProps) {
               <div
                 className={`grid gap-4 sm:gap-5 ${
                   tier.flavours.length <= 4
-                    ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-4"
+                    ? "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4"
                     : tier.flavours.length <= 6
-                    ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-                    : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+                    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
                 }`}
               >
                 {tier.flavours.map((flavour, fIdx) => (
@@ -308,6 +308,10 @@ export function PizzaHouseSection({ searchQuery }: PizzaHouseSectionProps) {
                     }}
                     whileHover={{ y: -4 }}
                     className={`group rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between shadow-md ${
+                      tier.flavours.length === 7 && fIdx === 6
+                        ? "sm:col-span-2 lg:col-span-2"
+                        : ""
+                    } ${
                       isRed
                         ? "bg-white text-[#1b1b1b] border-2 border-transparent hover:border-[#fde100]"
                         : "bg-[#fafafa] text-[#1b1b1b] border-2 border-neutral-200 hover:border-[#d92027]"

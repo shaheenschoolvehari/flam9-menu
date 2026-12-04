@@ -9,17 +9,25 @@ import { CulinaryMarqueeRibbon } from "./ScrollFoodDecor";
 export function CategoryStrip() {
   const [activeId, setActiveId] = useState<string>("fries-chicken");
   const [showStickyRail, setShowStickyRail] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(88);
   const railScrollRef = useRef<HTMLDivElement | null>(null);
   const pillRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     let ticking = false;
+    const headerEl = document.querySelector("header");
+
+    const syncHeaderHeight = () => {
+      if (headerEl) {
+        setHeaderHeight(Math.round(headerEl.getBoundingClientRect().height));
+      }
+    };
 
     const updateStickyState = () => {
       const stripEl = document.getElementById("category-strip");
       if (stripEl) {
         const rect = stripEl.getBoundingClientRect();
-        setShowStickyRail(rect.bottom < 76);
+        setShowStickyRail(rect.bottom < headerHeight + 12);
       }
       ticking = false;
     };
@@ -30,6 +38,14 @@ export function CategoryStrip() {
         window.requestAnimationFrame(updateStickyState);
       }
     };
+
+    const resizeObserver =
+      headerEl && typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(syncHeaderHeight)
+        : null;
+    if (resizeObserver && headerEl) {
+      resizeObserver.observe(headerEl);
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,13 +64,17 @@ export function CategoryStrip() {
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", syncHeaderHeight, { passive: true });
+    syncHeaderHeight();
     updateStickyState();
 
     return () => {
+      resizeObserver?.disconnect();
       observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", syncHeaderHeight);
     };
-  }, []);
+  }, [headerHeight]);
 
   // Keep the active sticky pill centered horizontally on mobile without altering page vertical scroll
   useEffect(() => {
@@ -99,8 +119,8 @@ export function CategoryStrip() {
               </p>
             </div>
 
-            {/* Horizontal scrollable on mobile, crisp wrap/grid on desktop */}
-            <div className="flex lg:grid lg:grid-cols-5 xl:grid-cols-10 gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1 snap-x snap-mandatory">
+            {/* Horizontal scrollable on phones (<640px), 5x2 grid on tablets (sm-lg), 10-col bar on xl+ desktops */}
+            <div className="flex sm:grid sm:grid-cols-5 xl:grid-cols-10 gap-2.5 sm:gap-3 overflow-x-auto sm:overflow-visible no-scrollbar pb-1 snap-x snap-mandatory">
               {MENU_CATEGORIES.map((cat, idx) => {
                 const isActive = activeId === cat.id;
                 return (
@@ -113,7 +133,7 @@ export function CategoryStrip() {
                     viewport={{ once: true, amount: 0.1 }}
                     transition={{ delay: Math.min(idx * 0.03, 0.2), duration: 0.3 }}
                     whileHover={{ y: -4 }}
-                    className={`group shrink-0 snap-start w-24 sm:w-28 lg:w-auto flex flex-col items-center text-center p-2.5 sm:p-3 rounded-2xl border transition-all duration-200 ${
+                    className={`group shrink-0 snap-start w-[92px] sm:w-auto flex flex-col items-center justify-center text-center p-2.5 sm:p-2.5 xl:p-3 rounded-2xl border transition-all duration-200 ${
                       isActive
                         ? "bg-[#d92027] border-[#fde100] text-white shadow-lg shadow-[#d92027]/35"
                         : "bg-[#2a2a2a] border-white/10 hover:border-[#f5a623]/70 hover:bg-[#323232] text-neutral-100"
@@ -147,12 +167,15 @@ export function CategoryStrip() {
         <WavyDivider fill="#ffffff" bg="#151515" />
       </section>
 
-      {/* Compact Sticky Quick-Jump Pill Bar when scrolled down */}
+      {/* Compact Sticky Quick-Jump Pill Bar dynamically docked flush beneath Navbar */}
       <div
-        className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
+        style={{
+          top: showStickyRail ? `${headerHeight}px` : `${Math.max(0, headerHeight - 8)}px`,
+        }}
+        className={`fixed left-0 right-0 z-40 transition-all duration-200 ${
           showStickyRail
-            ? "top-[82px] sm:top-[92px] opacity-100 translate-y-0 pointer-events-auto"
-            : "top-[74px] opacity-0 -translate-y-3 pointer-events-none"
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-2 pointer-events-none"
         }`}
       >
         <div className="bg-[#181818]/95 backdrop-blur-md border-b border-white/10 shadow-md">

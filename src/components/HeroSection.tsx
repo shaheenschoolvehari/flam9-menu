@@ -30,7 +30,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#242424] min-h-[540px] sm:min-h-[610px] lg:min-h-[660px] flex flex-col justify-between"
+      className="relative overflow-hidden bg-[#242424] min-h-[500px] sm:min-h-[560px] md:min-h-[600px] lg:min-h-[650px] 2xl:min-h-[680px] flex flex-col justify-between"
     >
       {/* Full-Section Background Layer 1: Seamless blurred ambient edge fill */}
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden hidden sm:block">
@@ -43,7 +43,7 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Full-Section Background Layer 2: Crisp FLAME 9 building with smooth Ken Burns breath animation */}
+      {/* Full-Section Background Layer 2: Crisp FLAME 9 building constrained inside max-w-[1536px] so ultrawide monitors stay balanced */}
       <motion.div
         initial={{ opacity: 0, scale: 1.06 }}
         animate={{
@@ -54,20 +54,22 @@ export function HeroSection() {
           opacity: { duration: 0.9, ease: "easeOut" },
           scale: { duration: 18, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="absolute inset-0 pointer-events-none select-none flex items-center justify-center lg:justify-end will-change-transform"
+        className="absolute inset-0 pointer-events-none select-none flex items-center justify-center will-change-transform"
       >
-        <img
-          src="/images/flame9-hero.jpg"
-          alt="FLAME 9 Restaurant Building — Main Peoples Colony Road, Vehari"
-          fetchPriority="high"
-          decoding="async"
-          className="w-full h-full object-cover lg:object-contain object-center lg:object-right opacity-95 lg:[mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_94%,transparent_100%)]"
-        />
+        <div className="w-full max-w-[1536px] h-full mx-auto flex items-center justify-center md:justify-end">
+          <img
+            src="/images/flame9-hero.jpg"
+            alt="FLAME 9 Restaurant Building — Main Peoples Colony Road, Vehari"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover md:object-contain object-center md:object-right opacity-95 md:[mask-image:linear-gradient(to_right,transparent_0%,black_14%,black_92%,transparent_100%)]"
+          />
+        </div>
       </motion.div>
 
       {/* Atmospheric Dark Scrims for crisp text readability on top of the building background */}
       <div
-        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/70 via-black/55 to-black/75 lg:bg-gradient-to-r lg:from-[#121212]/95 lg:via-[#121212]/72 lg:to-black/15"
+        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/75 via-black/60 to-black/80 md:bg-gradient-to-r md:from-[#121212]/95 md:via-[#121212]/72 md:to-black/15"
         aria-hidden="true"
       />
       <div
@@ -103,14 +105,14 @@ export function HeroSection() {
       </div>
 
       {/* Overlay Foreground Content with Staggered Entrance Choreography */}
-      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 py-10 sm:py-14 flex flex-col justify-center">
-        <div className="max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left">
+      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 py-8 sm:py-12 lg:py-14 flex flex-col justify-center">
+        <div className="max-w-xl flex flex-col items-center md:items-start text-center md:text-left">
           {/* Animated Service Badge */}
           <motion.span
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#d92027]/85 backdrop-blur-sm border border-[#fde100]/40 text-[#fde100] text-xs font-bold tracking-[0.18em] uppercase mb-5 shadow-md"
+            className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-[#d92027]/85 backdrop-blur-sm border border-[#fde100]/40 text-[#fde100] text-[11px] sm:text-xs font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase mb-4 sm:mb-5 shadow-md"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#fde100] animate-ping" />
             <span>Dine In • Take Away • Delivery</span>
@@ -126,18 +128,18 @@ export function HeroSection() {
           </motion.div>
 
           {/* Tagline with Animated Expanding Gold Rules */}
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-5">
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.55, delay: 0.25, ease: "easeOut" }}
-              className="origin-right h-[2px] w-7 sm:w-10 bg-[#f5a623]"
+              className="origin-right h-[2px] w-5 sm:w-10 bg-[#f5a623]"
             />
             <motion.p
-              initial={{ opacity: 0, letterSpacing: "0.18em" }}
-              animate={{ opacity: 1, letterSpacing: "0.28em" }}
-              transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
-              className="text-xs sm:text-sm font-bold text-[#fde100] uppercase drop-shadow"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.25, ease: "easeOut" }}
+              className="text-[11px] sm:text-sm font-bold tracking-[0.18em] sm:tracking-[0.26em] text-[#fde100] uppercase drop-shadow whitespace-nowrap"
             >
               CREAVE BITE REPEAT
             </motion.p>
@@ -145,7 +147,7 @@ export function HeroSection() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.55, delay: 0.25, ease: "easeOut" }}
-              className="origin-left h-[2px] w-7 sm:w-10 bg-[#f5a623]"
+              className="origin-left h-[2px] w-5 sm:w-10 bg-[#f5a623]"
             />
           </div>
 
@@ -161,7 +163,7 @@ export function HeroSection() {
           </motion.p>
 
           {/* PDF Cover 4 Mini Line-Art Food Elements with Spring Hover Pop */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-4 mb-7">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-4 mb-6 sm:mb-7">
             {HERO_ELEMENTS.map((item, idx) => (
               <motion.div
                 key={item.kind}
@@ -198,7 +200,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.55, ease: "easeOut" }}
-            className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 w-full sm:w-auto"
+            className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-3 w-full sm:w-auto"
           >
             <motion.a
               href="#category-strip"

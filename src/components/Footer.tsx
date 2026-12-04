@@ -29,9 +29,9 @@ export function Footer() {
         <WavyDivider fill="#141414" bg="#1b1b1b" />
 
         <div className="max-w-7xl mx-auto px-4 pt-10 pb-10 sm:pb-8 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
             {/* Left: FLAME 9 Cover Branding + Rotating Seal & 3 Service Mini-Cards */}
-            <div className="md:col-span-5 space-y-3">
+            <div className="lg:col-span-5 space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-2">
                   <FlameLogoMark />
@@ -45,7 +45,7 @@ export function Footer() {
                     Main Peoples Colony Road, Vehari
                   </p>
                 </div>
-                <RestaurantStampSeal className="w-20 h-20 sm:w-24 sm:h-24 shrink-0" />
+                <RestaurantStampSeal className="w-16 h-16 sm:w-24 sm:h-24 shrink-0" />
               </div>
 
               <ServiceHighlightsMiniCards />
@@ -59,7 +59,7 @@ export function Footer() {
             </div>
 
             {/* Center/Right: Quick Menu Links (Howdy-inspired clean footer links) */}
-            <div className="md:col-span-7 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-7 flex flex-col justify-between gap-6">
               <div>
                 <h3 className="font-display text-lg font-bold uppercase tracking-wider text-[#fde100] mb-4">
                   Quick Menu Jump
